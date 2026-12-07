@@ -1,0 +1,33 @@
+# OPD management
+
+Open **OPD** for the overview, patient register, live queue, registration and configuration. Nursing opens the OPD queue. Laboratory and Pharmacy open real OPD order worklists. Existing patient and appointment pages remain available.
+
+## Workflow
+
+1. Configure real departments, doctors, fees, schedules and leave in Appointments > Scheduling setup. Enter the doctor's medical registration number in OPD > Configuration before clinical authorization.
+2. Register a walk-in using an existing patient or create the patient within registration. Choose a current-day available working slot. Alternatively, check in a current-day appointment. Registration creates one OPD record linked to that appointment, its existing invoice and its daily token.
+3. Queue staff may mark a patient absent or return them to waiting. The clinician can start the selected visit or call the next patient. Urgent flags sort ahead of routine patients; they do not replace clinical triage. The waiting-room view renders tokens, departments and doctor names without patient identity or complaints.
+4. Record vitals with server-side bounds and paired blood pressure validation. Each observation retains time and recorder. BMI is calculated when height and weight are present. Clinical notes include complaint/history, examination, diagnoses/classification, treatment/advice and a follow-up recommendation.
+5. Enter prescription medicines manually. Drafts do not appear in Pharmacy. Explicit clinician confirmation, recorded allergy/duplicate review and the assigned clinician's registration are required to authorize a prescription. Authorizing clinician name and registration are snapshotted. Unfinalized drafts can be discarded with an audit event; finalized prescriptions cannot be edited or deleted through the API.
+6. Clinician-entered laboratory, imaging and diagnostic orders appear in Laboratory. Staff record collection, processing and result entry, then explicitly verify release. Only verified report text is shown in the consultation report view. Authorized prescriptions appear in Pharmacy; staff explicitly confirm handover. Handover does not maintain medicine batches or stock.
+7. Billing posts authorized registration, procedure, lab or other service charges to the existing consultation invoice. A stable service/order reference prevents accidental duplicate posting on retries. Existing cash/UPI/card payments, partial payments, administrator discounts, receipts and cancellation refunds are reused. Payment status remains independent from consultation status. Prices for investigations/services are entered by authorized billing staff; no fictional service prices are supplied.
+8. Save the clinical draft and authorize or discard all prescription drafts. Finalization requires a primary diagnosis, classification, explicit clinician confirmation and the current clinical/appointment versions. Referral and admission dispositions require a corresponding recorded recommendation. They are never inferred from a referral alone. The underlying appointment completes only after this confirmation; OPD retains its separate disposition. Admission recommendations do not allocate beds or admit patients automatically.
+9. Finalized records accept append-only clinical amendments with a reason. Recommended follow-up appointments use the existing slot validation and follow-up fee rules and retain a link to the previous encounter. Referral notes can be reviewed by clinical staff before an administrator proceeds with admission from the patient profile.
+
+## Data and access
+
+Flyway V7 reuses appointments, patients, doctor profiles, queue tokens and consultation invoices. New OPD tables contain encounter metadata/notes, vitals, prescriptions, investigation orders, referrals, extra charges, amendments, follow-up links and audit events. Existing arrived appointments are linked during migration; no patient or appointment IDs are replaced. Existing completed records remain closed historical records without fabricated diagnoses or signatures.
+
+The existing no-login shared administrator mode is retained at the owner's request. Backend checks distinguish registration, nursing/queue, clinical, laboratory, pharmacy, billing and administration operations, but shared access does not establish individual staff identity. The selected assigned clinician is recorded for authorizations alongside the actual shared workspace actor. This is not a digital signature or independently verified clinician login.
+
+General audit events record actions, actor and time without copying note/prescription contents. Clinical details are separate from ordinary registration/queue data. Doctor-role callers are scoped to assigned encounters. Public waiting-room display is a rendering mode, not an anonymous public API: it should be displayed on a hospital-controlled device.
+
+OPD slips support A4 and 80 mm thermal paper and omit complaints, diagnoses and medication details. Authorized prescriptions use A4 only so long medication instructions remain readable. Physical printer behavior and interactive browser workflows require operator review; automated print checks validate React-rendered content and privacy exclusions.
+
+Medication search uses this patient's recorded prescription names; no drug catalogue, automated dose recommendation or interaction checker is claimed. Pharmacy inventory/FEFO, laboratory reference ranges/instrument interfaces, independent report verifier accounts, general accounting and automated insurer settlement remain separate work. Uploaded historical reports remain in the patient document workflow.
+
+## API and checks
+
+`/api/v1/opd` provides config/policy/credentials, paginated filtered visits, queue/next, statistics, registration, clinical draft patching, vitals, prescriptions/authorization, laboratory orders/results, referrals, completion, billing charges, amendments, follow-up booking and print auditing. The existing patient walk-in endpoint delegates to OPD registration. Existing appointment completion rejects bypassing an unfinalized OPD clinical record.
+
+Run `npm run build`, `npm run lint`, `npm test`, and `npm run test:api`. PostgreSQL tests operate in disposable unique schemas and preserve existing hospital records. Coverage includes walk-in and appointment-based registration, duplicate active encounters, token uniqueness, absent/return/start, vital validation, clinical drafts, prescription authorization, lab progression, charges/payment integration, finalization and amendments, follow-up booking, dispensing confirmation and role rejection. Frontend rendering checks cover public queue confidentiality, A4/thermal slip exclusions, finalized-only A4 prescriptions and duplicate ingredient normalization.

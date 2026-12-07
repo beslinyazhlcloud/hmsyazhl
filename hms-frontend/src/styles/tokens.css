@@ -1,0 +1,8 @@
+@import 'tailwindcss/theme' layer(theme);
+@theme {
+ --color-brand: #0d9488; --color-brand-hover: #0f766e; --color-brand-soft: #ccfbf1;
+ --color-canvas: #f8fafc; --color-surface: #fff; --color-ink: #1e293b; --color-muted: #64748b;
+ --radius-control: 8px; --radius-panel: 12px;
+}
+:root{--hms-primary:#0d9488;--hms-primary-hover:#0f766e;--hms-primary-light:#ccfbf1;--hms-sidebar:#0f172a;--hms-sidebar-hover:#1e293b;--hms-sidebar-text:#cbd5e1;--hms-bg:#f8fafc;--hms-surface:#fff;--hms-elevated:#fff;--hms-border:#e2e8f0;--hms-text:#1e293b;--hms-secondary:#64748b;--hms-muted:#94a3b8;--hms-blue:#3b82f6;--hms-success:#15803d;--hms-warning:#b45309;--hms-danger:#dc2626;--hms-info:#2563eb;--hms-neutral:#64748b;--hms-shadow:0 2px 8px rgb(15 23 42 / .04);--hms-radius:12px;--hms-control-radius:8px;--hms-space:16px;--hms-transition:160ms ease;--hms-table-header:#f8fafc;--hms-row-hover:#f2faf8;--hms-input:#fff;--hms-soft:#e6f6f3;color-scheme:light}
+:root[data-theme='dark']{--hms-primary:#2dd4bf;--hms-primary-hover:#5eead4;--hms-primary-light:#123b39;--hms-sidebar:#020617;--hms-sidebar-hover:#1e293b;--hms-sidebar-text:#cbd5e1;--hms-bg:#0b1120;--hms-surface:#111827;--hms-elevated:#1e293b;--hms-border:#334155;--hms-text:#f1f5f9;--hms-secondary:#a7b7ca;--hms-muted:#94a3b8;--hms-shadow:0 2px 8px rgb(0 0 0 / .2);--hms-table-header:#1e293b;--hms-row-hover:#19302f;--hms-input:#172234;--hms-soft:#123b39;color-scheme:dark}

@@ -1,0 +1,5 @@
+﻿import test from 'node:test'
+import assert from 'node:assert/strict'
+import { defaults, schemas, getSettings, getHistory, saveSettings } from '../src/pages/settings/store.ts'
+test('India defaults and protected clinical settings are configured',()=>{assert.equal(defaults.currency,'INR');assert.equal(defaults.timezone,'Asia/Kolkata');assert.equal(defaults.dateFormat,'DD/MM/YYYY');for(const key of ['clinicianApproval','resultVerification','reportAuthorization','prescriptionRequired']){const field=Object.values(schemas).flat().find(f=>f.key===key);assert.equal(field?.locked,true);assert.equal(defaults[key],true)}})
+test('change history masks entered text and image contents',()=>{const next={...getSettings(),hospitalName:'Private preview name',logo:'data:image/png;base64,secret'};saveSettings(next,'Preview update');const history=getHistory();assert.equal(history.find(x=>x.setting==='hospitalName')?.after,'[masked]');assert.equal(history.find(x=>x.setting==='logo')?.after,'[image]');assert.equal(JSON.stringify(history).includes('secret'),false)})

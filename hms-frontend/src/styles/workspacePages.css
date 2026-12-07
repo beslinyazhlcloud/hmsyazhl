@@ -1,0 +1,38 @@
+/* Shared workspace presentation, using the same theme tokens as appointments. */
+.workspace-record-page,.workspace-preview{max-width:1440px;margin:4px auto 0;color:var(--hms-text,#243746)}
+.workspace-record-page{padding:26px;border:1px solid var(--hms-border,#d5e0e7);border-radius:var(--hms-radius,8px);background:var(--hms-surface,#fff);box-shadow:var(--hms-shadow,0 2px 8px rgb(15 23 42 / .06))}
+.workspace-record-page :is(h1,header h1){margin:0 0 8px;font-size:30px;line-height:1.2;letter-spacing:-.035em}
+.workspace-record-page :is(h2,h3){margin:0 0 14px;font-size:16px;line-height:1.35;letter-spacing:-.01em}
+.workspace-record-page>p:not([role]),.workspace-record-page>header p{margin:0 0 22px;color:var(--hms-secondary,#607484);font-size:13px;line-height:1.5}
+.workspace-record-page>form,.workspace-record-page>header+form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:22px 0}
+.workspace-record-page>form:has(h2){padding:22px;margin:26px 0 0;border:1px solid var(--hms-border,#d5e0e7);border-radius:var(--hms-radius,8px);background:var(--hms-bg,#f0f5f8)}
+.workspace-record-page form h2{flex:0 0 100%;margin:0 0 4px}
+.workspace-record-page form label{display:flex;flex:1 1 200px;flex-direction:column;gap:8px;min-width:0;color:var(--hms-text,#243746);font-size:12px;font-weight:700}
+.workspace-record-page form label:has(input[type=checkbox]){flex:0 0 auto;flex-direction:row;align-items:center;min-height:43px}
+.workspace-record-page form :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:10px 12px;border:1px solid var(--hms-border,#d5e0e7);border-radius:var(--hms-control-radius,8px);background:var(--hms-input,#fff);color:var(--hms-text,#243746);font:inherit;font-weight:400}
+.workspace-record-page button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--hms-border,#d5e0e7);border-radius:var(--hms-control-radius,8px);background:var(--hms-surface,#fff);color:var(--hms-text,#243746);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.workspace-record-page button:hover:not(:disabled){border-color:var(--hms-primary,#36647a);background:var(--hms-soft,#dce9f0)}
+.workspace-record-page form button:not([type=button]){border-color:var(--hms-primary,#36647a);background:var(--hms-primary,#36647a);color:var(--hms-on-primary,#fff)}
+.workspace-record-page button:disabled{opacity:.5;cursor:not-allowed}
+.workspace-record-page table{display:block;width:100%;max-width:100%;margin:22px 0 16px;overflow-x:auto;border-collapse:collapse;text-align:left;font-size:13px}
+.workspace-record-page :is(th,td){padding:13px 14px;border-bottom:1px solid var(--hms-border,#d5e0e7);text-align:left;white-space:nowrap}
+.workspace-record-page th{background:var(--hms-table-header,#f0f5f8);color:var(--hms-secondary,#607484);font-size:11px;font-weight:700;letter-spacing:.025em}
+.workspace-record-page tbody tr:hover{background:var(--hms-row-hover,#dce9f0)}
+.workspace-record-page td button{min-height:32px;padding:0 10px}
+.workspace-record-page>div:has(>button){display:flex;gap:8px;margin-top:14px}
+.workspace-record-page>p[role=alert],.workspace-record-page>p[role=status]{padding:12px 14px;border:1px solid var(--hms-border,#d5e0e7);border-radius:var(--hms-radius,8px);background:var(--hms-soft,#dce9f0);color:var(--hms-text,#243746)}
+.workspace-record-page dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:20px 0}
+.workspace-record-page dt{color:var(--hms-secondary,#607484);font-size:12px}.workspace-record-page dd{margin:0;overflow-wrap:anywhere;font-size:13px;font-weight:600}
+.workspace-record-page dl>div{display:grid;gap:6px}.workspace-record-page section{margin-top:24px}
+.workspace-preview__notice{padding:16px 18px;margin-bottom:22px;border:1px solid var(--hms-border,#d5e0e7);border-left:3px solid var(--hms-primary,#36647a);border-radius:var(--hms-radius,8px);background:var(--hms-soft,#dce9f0)}
+.workspace-preview__notice strong{display:block;margin-bottom:4px;font-size:14px}.workspace-preview__notice p{margin:0;color:var(--hms-secondary,#607484);font-size:13px;line-height:1.5}
+.workspace-dashboard__eyebrow{font-size:11px!important;font-weight:700;letter-spacing:.1em;color:var(--hms-interactive,var(--hms-primary))!important}
+.workspace-dashboard__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+.workspace-dashboard__card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:20px;border:1px solid var(--hms-border);border-radius:var(--hms-radius,8px);background:var(--hms-surface);color:var(--hms-text);box-shadow:var(--hms-shadow)}
+.workspace-dashboard__card:hover{border-color:var(--hms-primary);background:var(--hms-row-hover)}
+.workspace-dashboard__card small{color:var(--hms-secondary);font-size:12px}
+.workspace-dashboard__icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--hms-soft);color:var(--hms-interactive,var(--hms-primary))}
+.workspace-dashboard__notice{color:var(--hms-secondary);font-size:13px;line-height:1.5}
+.workspace-preview :is(.demo-page-title h1,.do-heading h1,.da-heading h1,.staff-heading h1,.supply-heading h1,.dept-heading h1){font-size:30px;line-height:1.2;letter-spacing:-.035em}
+.workspace-preview :is(.demo-card,.do-card,.da-card,.supply-card,.staff-card,.dept-directory,.ipd-card,.nurse-card){border-radius:var(--hms-radius,8px);border-color:var(--hms-border,#d5e0e7);box-shadow:var(--hms-shadow,0 2px 8px rgb(15 23 42 / .06))}
+@media(max-width:600px){.workspace-record-page{padding:18px}.workspace-record-page :is(h1,header h1),.workspace-preview :is(.demo-page-title h1,.do-heading h1,.da-heading h1,.staff-heading h1,.supply-heading h1,.dept-heading h1){font-size:26px}.workspace-record-page form label{flex-basis:100%}.workspace-record-page form button:not([type=button]){width:100%}.workspace-record-page dl{grid-template-columns:1fr}}

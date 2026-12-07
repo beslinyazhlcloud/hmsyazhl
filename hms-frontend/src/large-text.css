@@ -1,0 +1,88 @@
+/* Readable typography in the hospital workspace palette. */
+.demo-shell :is(p, span, label, input, select, textarea, button, td, dt, dd, a, legend, summary, li) {
+  font-size: max(13px, 1em);
+}
+.demo-shell :is(h1, h2, h3, h4) { color: #25364d; }
+.demo-shell :is(input, select, textarea)::placeholder { color: #8494a8; opacity: 1; }
+.demo-shell .demo-nav-group button { min-height: 40px; height: auto; }
+.demo-shell .sidebar-item-row > button:first-child { white-space: normal; }
+
+/* Compact, softly colored summary cards across workspace modules. */
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) { gap: 8px; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :is(div, article) {
+  min-width: 0; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--stat-border, #d9e8f5);
+  background: var(--stat-bg, #f0f7ff); box-shadow: none;
+}
+.demo-shell :is(.do-stats, .da-stats) > div strong { font-size: 19px; margin: 5px 0; color: #263b52; }
+.demo-shell :is(.do-stats, .da-stats) > div :is(small, span) { color: #52677e; }
+.demo-shell .demo-stat > strong { font-size: 21px; margin: 5px 0; }
+.demo-shell .demo-stat-top { margin-bottom: 8px; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 1) { --stat-bg:#eef6ff; --stat-border:#d9e9fb; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 2) { --stat-bg:#edf9f5; --stat-border:#d6eee5; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 3) { --stat-bg:#f4f0ff; --stat-border:#e7ddfa; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 4) { --stat-bg:#fff8e9; --stat-border:#f5e7c9; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 5) { --stat-bg:#fff1f0; --stat-border:#f7deda; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 6) { --stat-bg:#ecf9fa; --stat-border:#d4edef; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 7) { --stat-bg:#fff2f8; --stat-border:#f4ddea; }
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :nth-child(8n + 8) { --stat-bg:#f3f6eb; --stat-border:#e1e9d0; }
+
+.stat-card-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-bottom:6px;border-radius:8px;background:#ffffffb8;color:#39718c;vertical-align:middle}.do-stats>div .stat-card-icon,.da-stats>div .stat-card-icon{display:flex}.demo-stat-top .stat-card-icon{margin:0}.stat-card-icon svg{display:block;flex:none}
+
+.stat-card-icon .bi{font-size:17px;line-height:1}.sidebar-item-row .bi{font-size:18px;line-height:1;flex:none}.sidebar-group-toggle .bi{transition:transform .2s}.sidebar-group-toggle .rotated{transform:rotate(-90deg)}
+
+.demo-shell .opd-visits-heading{font-size:16px;font-weight:700;line-height:1.25;margin:0;color:#263b52}
+
+/* Consistent summary-card headings throughout the workspace. */
+.demo-shell .do-stats > div > small:first-of-type,
+.demo-shell .da-stats > div > span:not(.stat-card-icon),
+.demo-shell .demo-stat-label {
+  display: block;
+  color: #263b52;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Gentle lift on summary cards. */
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :is(div, article) {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+@media (hover: hover) {
+  .demo-shell :is(.do-stats, .da-stats, .demo-stats) > :is(div, article):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #263b521c;
+  }
+}
+.demo-shell :is(.do-stats, .da-stats, .demo-stats) > :is(div, article):active {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px #263b521c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-shell :is(.do-stats, .da-stats, .demo-stats) > :is(div, article) { transition: none; }
+}
+
+.demo-shell .do-stats > div > small:first-of-type,
+.demo-shell .da-stats > div > span:not(.stat-card-icon),
+.demo-shell .demo-stat-label,
+.demo-shell .opd-visits-heading { color: #64748b; }
+
+/* Align the card icon and title on the same row. */
+.demo-shell :is(.do-stats, .da-stats) > div {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 8px;
+  align-content: start;
+  align-items: center;
+}
+.demo-shell :is(.do-stats, .da-stats) > div > .stat-card-icon { grid-column: 1; grid-row: 1; margin: 0; }
+.demo-shell .do-stats > div > :is(small:first-of-type, .opd-visits-heading),
+.demo-shell .da-stats > div > span:not(.stat-card-icon) { grid-column: 2; grid-row: 1; }
+.demo-shell :is(.do-stats, .da-stats) > div > strong,
+.demo-shell .do-stats > div > span:not(.stat-card-icon),
+.demo-shell .da-stats > div > small { grid-column: 1 / -1; }
+.demo-shell .demo-stat { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; align-content: start; align-items: center; }
+.demo-shell .demo-stat-top { grid-column: 1; grid-row: 1; margin: 0; }
+.demo-shell .demo-stat-more { display: none; }
+.demo-shell .demo-stat-label { grid-column: 2; grid-row: 1; }
+.demo-shell .demo-stat > :is(strong, small) { grid-column: 1 / -1; }

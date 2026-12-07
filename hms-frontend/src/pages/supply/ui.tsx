@@ -1,0 +1,12 @@
+﻿import { useSyncExternalStore } from 'react'
+import { read, subscribe } from './store'
+import './supply.css'
+export const useSupply=()=>useSyncExternalStore(subscribe,read,read)
+export const money=(n:number)=>`₹${n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}`
+export function Field({label,value,onChange,type='text',options,required=false}:{label:string;value:string|number;onChange:(v:string)=>void;type?:string;options?:string[];required?:boolean}){return <label>{label}{required?' *':''}{options?<><input list={`options-${label.replaceAll(' ','-')}`} value={value} required={required} onChange={e=>onChange(e.target.value)}/><datalist id={`options-${label.replaceAll(' ','-')}`}>{options.map(x=><option key={x} value={x}/>)}</datalist></>:<input type={type} min={type==='number'?0:undefined} step={type==='number'?'any':undefined} value={value} required={required} onChange={e=>onChange(e.target.value)}/>}</label>}
+export function Table({columns,rows,empty='No records yet.'}:{columns:string[];rows:React.ReactNode[][];empty?:string}){return <div className="supply-table-wrap"><table className="supply-table"><thead><tr>{columns.map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i}>{row.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table>{!rows.length&&<p className="supply-empty">{empty}</p>}</div>}
+export function Card({title,children}:{title:string;children:React.ReactNode}){return <section className="demo-card supply-card"><h2>{title}</h2>{children}</section>}
+export function Badge({text}:{text:string}){return <span className={`supply-badge ${text.toLowerCase().replaceAll(' ','-')}`}>{text}</span>}
+export function FormCard({title,children}:{title:string;children:React.ReactNode}){return <Card title={title}><div className="supply-grid">{children}</div></Card>}
+export function Tabs({tabs,active,onChange}:{tabs:string[];active:string;onChange:(v:string)=>void}){return <nav className="supply-tabs" aria-label="Module sections">{tabs.map(t=><button key={t} className={active===t?'active':''} onClick={()=>onChange(t)}>{t}</button>)}</nav>}
+export function exportRows(name:string,rows:(string|number)[][]){const cell=(value:string|number)=>{let x=String(value);if(/^[\s]*[=+\-@\t\r]/.test(x))x="'"+x;return `"${x.replaceAll('"','""')}"`};const url=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}

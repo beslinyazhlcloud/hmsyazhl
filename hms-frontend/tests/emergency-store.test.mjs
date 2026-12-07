@@ -1,0 +1,5 @@
+﻿import test from 'node:test'
+import assert from 'node:assert/strict'
+import { allocate, release, blankVisit, read } from '../src/pages/emergency/store.ts'
+test('bed allocation prevents double occupancy and multiple beds for one visit',()=>{const base=read(),a={...blankVisit(),id:'ED-A'},b={...blankVisit(),id:'ED-B'},s={...base,visits:[a,b]},bed=s.beds[0].id;const next=allocate(s,a.id,bed,'Nurse');assert.ok(next);assert.equal(next.beds[0].visit,a.id);assert.equal(allocate(next,b.id,bed,'Nurse'),null);assert.equal(allocate(next,a.id,next.beds[1].id,'Nurse'),null);assert.equal(s.beds[0].status,'Available')})
+test('releasing a bed requires cleaning and preserves the audit event',()=>{const base=read(),v={...blankVisit(),id:'ED-C'},s={...base,visits:[v]},allocated=allocate(s,v.id,s.beds[0].id,'Nurse'),released=release(allocated,v.id,'Nurse');assert.equal(released.beds[0].status,'Cleaning');assert.equal(released.visits[0].bed,'');assert.deepEqual(released.visits[0].activity.map(x=>x.action),['Bed allocated','Bed released']);assert.equal(allocate(released,v.id,s.beds[0].id,'Nurse'),null)})

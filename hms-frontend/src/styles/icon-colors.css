@@ -1,0 +1,63 @@
+/* Colored icons retain the surrounding theme and do not convey status alone. */
+.demo-shell .nav-colored-icon { color: #93c5fd; }
+.demo-shell .nav-colored-icon:is([data-icon='people'],[data-icon='people-fill'],[data-icon='doctor']) { color: #7dd3fc; }
+.demo-shell .nav-colored-icon:is([data-icon='calendar3'],[data-icon='building']) { color: #a5b4fc; }
+.demo-shell .nav-colored-icon:is([data-icon='heart-pulse'],[data-icon='truck']) { color: #fda4af; }
+.demo-shell .nav-colored-icon:is([data-icon='hospital'],[data-icon='file-medical']) { color: #c4b5fd; }
+.demo-shell .nav-colored-icon:is([data-icon='person-badge'],[data-icon='activity'],[data-icon='assignment']) { color: #5eead4; }
+.demo-shell .nav-colored-icon:is([data-icon='droplet'],[data-icon='file-earmark-text']) { color: #67e8f9; }
+.demo-shell .nav-colored-icon:is([data-icon='capsule'],[data-icon='shield-check']) { color: #86efac; }
+.demo-shell .nav-colored-icon:is([data-icon='box-seam'],[data-icon='cart']) { color: #fdba74; }
+.demo-shell .nav-colored-icon:is([data-icon='credit-card'],[data-icon='wallet2']) { color: #fcd34d; }
+.demo-shell .nav-colored-icon:is([data-icon='bar-chart'],[data-icon='person-gear'],[data-icon='appearance']) { color: #f0abfc; }
+.demo-shell .nav-colored-icon:is([data-icon='clipboard-data'],[data-icon='gear']) { color: #cbd5e1; }
+
+/* Darker variants remain legible on the optional light sidebar. */
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon { color: #1d4ed8; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='people'],[data-icon='people-fill'],[data-icon='doctor'],[data-icon='droplet'],[data-icon='file-earmark-text']) { color: #036985; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='calendar3'],[data-icon='building'],[data-icon='hospital'],[data-icon='file-medical']) { color: #6d28d9; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='heart-pulse'],[data-icon='truck']) { color: #be123c; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='person-badge'],[data-icon='activity'],[data-icon='assignment'],[data-icon='capsule'],[data-icon='shield-check']) { color: #047857; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='box-seam'],[data-icon='cart'],[data-icon='credit-card'],[data-icon='wallet2']) { color: #a34808; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='bar-chart'],[data-icon='person-gear'],[data-icon='appearance']) { color: #a21caf; }
+:root[data-sidebar-style='light'] .demo-shell .nav-colored-icon:is([data-icon='clipboard-data'],[data-icon='gear']) { color: #475569; }
+/* Filled active selections keep a clearly visible icon on the accent background. */
+:root[data-active-style='filled'] .demo-shell .sidebar-item-row > button.active .nav-colored-icon { color: var(--hms-on-primary, #fff); }
+
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='blue'] { --icon-ink:#1d4ed8; --icon-bg:#e8efff; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='teal'] { --icon-ink:#0f766e; --icon-bg:#d9f4ef; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='cyan'] { --icon-ink:#0e7490; --icon-bg:#dff5fa; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='violet'] { --icon-ink:#6d28d9; --icon-bg:#eee8ff; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='green'] { --icon-ink:#15803d; --icon-bg:#dcfce7; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='amber'] { --icon-ink:#92400e; --icon-bg:#fef3c7; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='orange'] { --icon-ink:#9a3412; --icon-bg:#ffedd5; }
+.demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color='red'] { --icon-ink:#be123c; --icon-bg:#ffe4e6; }
+:root .demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color] { background:var(--icon-bg); color:var(--icon-ink); }
+:root .demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color] svg { color:var(--icon-ink); }
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color] { background:var(--icon-bg); color:var(--icon-ink); }
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.stat-card-icon,.reg-card-icon)[data-icon-color] svg { color:var(--icon-ink); }
+
+/* Other workspace cards use their own icon wrappers; color them by position. */
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > :nth-child(6n+1) :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__card:nth-child(6n+1) .workspace-dashboard__icon { --tile-ink:#1d4ed8; --tile-bg:#e8efff; }
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > :nth-child(6n+2) :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__card:nth-child(6n+2) .workspace-dashboard__icon { --tile-ink:#0f766e; --tile-bg:#d9f4ef; }
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > :nth-child(6n+3) :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__card:nth-child(6n+3) .workspace-dashboard__icon { --tile-ink:#6d28d9; --tile-bg:#eee8ff; }
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > :nth-child(6n+4) :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__card:nth-child(6n+4) .workspace-dashboard__icon { --tile-ink:#9a3412; --tile-bg:#ffedd5; }
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > :nth-child(6n+5) :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__card:nth-child(6n+5) .workspace-dashboard__icon { --tile-ink:#be123c; --tile-bg:#ffe4e6; }
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > :nth-child(6n) :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__card:nth-child(6n) .workspace-dashboard__icon { --tile-ink:#0e7490; --tile-bg:#dff5fa; }
+:root .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > * :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root .demo-shell .workspace-dashboard__icon { background:var(--tile-bg); color:var(--tile-ink); }
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > * :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon),
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > * :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon) svg { color:var(--tile-ink); }
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.supply-stats,.staff-stats,.dept-stats,.demo-stats) > * :is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.demo-stat-icon) { background:var(--tile-bg); }
+
+.demo-shell .settings-nav nav button:nth-child(5n+1) svg { color:#2563eb; }
+.demo-shell .settings-nav nav button:nth-child(5n+2) svg { color:#0f766e; }
+.demo-shell .settings-nav nav button:nth-child(5n+3) svg { color:#7c3aed; }
+.demo-shell .settings-nav nav button:nth-child(5n+4) svg { color:#c2410c; }
+.demo-shell .settings-nav nav button:nth-child(5n) svg { color:#be123c; }

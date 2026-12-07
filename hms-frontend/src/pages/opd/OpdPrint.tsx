@@ -1,0 +1,22 @@
+import { patientAgeLabel } from '../../services/patientFormat'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import type { OpdVisit, Prescription } from '../../services/opd'
+import { opdApi } from '../../services/opd'
+import { displayDate, timeInZone, label, money, errorMessage } from '../../services/appointments'
+
+export function OpdSlipContent({visit:v,format}:{visit:OpdVisit;format:'A4'|'thermal'}){
+ const h=v.hospital
+ return <section className={`opd-print ${format}`}><style>{`@media print { @page {size:${format==='thermal'?'80mm 200mm':'A4'};margin:${format==='thermal'?'4mm':'15mm'};} }`}</style><header><h1>{h.name}</h1><p>{h.address}</p><p>{h.phone}</p><h2>OPD registration slip</h2></header><div className="opd-print-token">Token {v.tokenNumber}</div><dl>{[['OPD number',v.visitNumber],['UHID',v.patientNumber],['Patient',v.patientName],['Department',v.departmentName],['Doctor',v.doctorName],['Date',displayDate(v.startsAt,h.timezone)],['Arrival',v.checkedInAt?timeInZone(v.checkedInAt,h.timezone):'Not recorded'],['Visit type',label(v.visitType)],['Total charges',money(v.fee)],['Discount',money(v.discount)],['Net due',money(v.amountDue)],['Paid',money(v.amountPaid)],['Outstanding',money(v.amountDue-v.amountPaid)],['Payment status',label(v.paymentStatus)],['Invoice',v.invoiceNumber]].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><footer>{h.instructions}</footer></section>
+}
+export function OpdPrescriptionContent({visit:v,prescription:r}:{visit:OpdVisit;prescription:Prescription}){
+ if(r.status!=='FINALIZED')return null
+ return <section className="opd-print prescription"><style>{'@media print { @page {size:A4;margin:15mm;} }'}</style><header><h1>{v.hospital.name}</h1><p>{v.hospital.address} · {v.hospital.phone}</p><h2>Authorized prescription</h2></header><div className="opd-print-patient"><strong>{v.patientName}</strong><span>UHID: {v.patientNumber} · OPD: {v.visitNumber}</span><span>{patientAgeLabel(v)} / {v.gender||''} · {displayDate(v.startsAt,v.hospital.timezone)}</span><span>{r.clinician} · Registration: {r.registration_number}</span></div>{v.notes?.primaryDiagnosis&&<p><strong>Diagnosis:</strong> {v.notes.primaryDiagnosis} ({label(v.notes.classification||'')})</p>}<table><thead><tr><th>Medicine / Strength</th><th>Dose / Route</th><th>Frequency / Duration</th><th>Quantity / Instructions</th></tr></thead><tbody>{r.items.map((m,i)=><tr key={i}><td>{m.name} {m.strength}{m.generic&&<small>{m.generic}</small>}</td><td>{m.dosage}<small>{m.route}</small></td><td>{m.frequency}<small>{m.duration}</small></td><td>{m.quantity}<small>{m.instructions}</small></td></tr>)}</tbody></table><p className="opd-print-instructions">{r.instructions}</p>{v.notes?.advice&&<p>Advice: {v.notes.advice}</p>}{v.followUpDate&&<p><strong>Follow-up:</strong> {v.followUpDate} · {v.followUpInstructions}</p>}{v.amendments?.map(a=><div key={a.id}><strong>Clinical addendum ({displayDate(a.created_at,v.hospital.timezone)}):</strong><p>{a.correction}</p></div>)}<footer><p>Authorized clinician: {r.clinician} · Registration: {r.registration_number}</p><p>Authorized at {displayDate(r.authorized_at,v.hospital.timezone)} {timeInZone(r.authorized_at,v.hospital.timezone)} · Recorded by {r.author}</p><p>Prescription reference: {r.id}</p></footer></section>
+}
+export function OpdPrint({visit,format,prescription,onFinished}:{visit:OpdVisit;format:'A4'|'thermal';prescription?:Prescription;onFinished:()=>void}){
+ const [ready,setReady]=useState(false),[error,setError]=useState(''),request=useRef<Promise<unknown>|null>(null)
+ useEffect(()=>{let active=true;request.current??=opdApi.save(visit.id,'print',{});void request.current.then(()=>{if(active)setReady(true)}).catch(e=>{if(active)setError(errorMessage(e))});return()=>{active=false}},[visit.id])
+ useEffect(()=>{if(!ready)return;window.addEventListener('afterprint',onFinished);const frame=requestAnimationFrame(()=>window.print());return()=>{cancelAnimationFrame(frame);window.removeEventListener('afterprint',onFinished)}},[ready,onFinished])
+ if(error)return <p role="alert" className="form-error">{error} <button onClick={onFinished}>Close print request</button></p>
+ return ready?createPortal(prescription?<OpdPrescriptionContent visit={visit} prescription={prescription}/>:<OpdSlipContent visit={visit} format={format}/>,document.body):<p role="status">Preparing print…</p>
+}

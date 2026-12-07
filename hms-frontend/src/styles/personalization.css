@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{font-size:var(--hms-font-size,14px);font-family:var(--hms-body-font,Inter,system-ui,sans-serif)}
+.demo-shell{font-family:var(--hms-body-font,Inter,system-ui,sans-serif);font-size:var(--hms-font-size,14px);font-weight:var(--hms-font-weight,400);line-height:var(--hms-line-height,1.5)}
+.demo-shell :is(h1,h2,h3,h4,.demo-stat>strong,.do-stats>div strong,.da-stats>div strong){font-family:var(--hms-heading-font,Inter,system-ui,sans-serif)}
+.demo-shell :is(p,span,label,input,select,textarea,button,td,dt,dd,a,legend,summary,li){font-size:max(.9em,12px)}
+.demo-shell :is(.demo-page-title h1,.do-heading h1,.da-heading h1,.reg-title h1){font-family:var(--hms-heading-font);font-size:1.86em}
+.demo-sidebar{width:var(--hms-sidebar-width,248px);flex-basis:var(--hms-sidebar-width,248px)}
+:root[data-sidebar-layout='compact'] .demo-sidebar:not(.is-collapsed){width:210px;flex-basis:210px}
+:root[data-sidebar-style='light'] .demo-sidebar :is(.demo-brand strong,.demo-account strong){color:var(--hms-text)}
+:root[data-sidebar-style='light'] .demo-sidebar .sidebar-collapse{background:var(--hms-bg);color:var(--hms-text)}
+:root[data-sidebar-style='light'] .demo-sidebar .sidebar-item-row>button:first-child:hover{color:var(--hms-text)}
+:root[data-active-style='filled'] .sidebar-item-row>button.active{background:var(--hms-primary)!important;color:#fff!important}
+:root[data-active-style='soft'] .sidebar-item-row>button.active{background:color-mix(in srgb,var(--hms-primary) 28%,var(--hms-sidebar))!important;color:#fff!important}
+:root[data-sidebar-style='light'][data-active-style='soft'] .sidebar-item-row>button.active{background:var(--hms-primary-light)!important;color:var(--hms-primary-hover)!important}
+:root[data-active-style='border'] .sidebar-item-row>button.active{background:transparent!important;color:var(--hms-sidebar-text)!important}
+:root[data-active-style='filled'] .sidebar-item-row>button.active:before,:root[data-active-style='soft'] .sidebar-item-row>button.active:before{display:none}
+.demo-shell :is(.demo-table,.supply-table,.staff-table,.dept-table,.do-table-wrap table,.da-table-wrap table) td{height:var(--hms-table-row,50px)}
+.demo-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select){min-height:var(--hms-input-height,42px)}
+:root[data-density='compact'] .demo-shell :is(.supply-card,.staff-card,.dept-detail,.do-card,.da-card,.reg-card){padding:14px}
+:root[data-density='spacious'] .demo-shell :is(.supply-card,.staff-card,.dept-detail,.do-card,.da-card,.reg-card){padding:26px}
+:root[data-density='compact'] .demo-shell :is(.supply-grid,.staff-form-grid,.dept-grid,.do-fields){gap:10px}
+:root[data-density='spacious'] .demo-shell :is(.supply-grid,.staff-form-grid,.dept-grid,.do-fields){gap:22px}
+:root[data-card-style='flat'] .demo-shell :is(.demo-card,.demo-stat,.do-card,.da-card,.reg-card,.supply-card,.staff-card){border-color:transparent;box-shadow:none}
+:root[data-card-style='bordered'] .demo-shell :is(.demo-card,.demo-stat,.do-card,.da-card,.reg-card,.supply-card,.staff-card){box-shadow:none}
+:root[data-button-style='soft'] .demo-shell :is(.demo-new,.do-primary,.da-primary,.reg-primary,.primary-button){background:var(--hms-primary-light);border-color:var(--hms-primary-light);color:var(--hms-primary-hover)}
+:root[data-button-style='outline'] .demo-shell :is(.demo-new,.do-primary,.da-primary,.reg-primary,.primary-button){background:transparent;border-color:var(--hms-primary);color:var(--hms-primary)}
+:root[data-table-style='striped'] .demo-shell :is(.demo-table,.supply-table,.staff-table,.dept-table,.do-table-wrap table,.da-table-wrap table) tbody tr:nth-child(even){background:var(--hms-table-header)}
+:root[data-table-style='bordered'] .demo-shell :is(.demo-table,.supply-table,.staff-table,.dept-table,.do-table-wrap table,.da-table-wrap table) :is(th,td){border:1px solid var(--hms-border)}
+:root[data-animation='disabled'] .demo-shell *{transition:none!important;animation:none!important}
+@media(max-width:760px){.demo-sidebar,.demo-sidebar.is-collapsed,:root[data-sidebar-layout='compact'] .demo-sidebar:not(.is-collapsed){width:min(248px,85vw);flex-basis:min(248px,85vw)}}
+@media print{:root{color-scheme:light;--hms-bg:#fff;--hms-surface:#fff;--hms-elevated:#fff;--hms-text:#111;--hms-secondary:#333;--hms-border:#aaa;--hms-primary:#111;--hms-shadow:none}.demo-shell{color:#111!important;background:#fff!important}}
+.demo-shell :is(.demo-new,.do-primary,.da-primary,.reg-primary,.primary-button){color:var(--hms-on-primary,#fff)}
+.demo-shell :is(.demo-new,.do-primary,.da-primary,.reg-primary,.primary-button):hover{color:#fff}
+@media print{:root{color-scheme:light!important;--hms-bg:#fff!important;--hms-surface:#fff!important;--hms-elevated:#fff!important;--hms-text:#111!important;--hms-secondary:#333!important;--hms-border:#aaa!important;--hms-primary:#111!important;--hms-shadow:none!important}.appearance-layout{display:none!important}}
+
+:root[data-sidebar-style="light"] .demo-sidebar .demo-brand strong,:root[data-sidebar-style="light"] .demo-sidebar .demo-account strong{color:#1e293b}
+:root[data-sidebar-style="light"] .demo-sidebar .sidebar-item-row>button:first-child:hover,:root[data-sidebar-style="light"] .demo-sidebar .sidebar-group-toggle:hover{color:#1e293b}
+:root[data-sidebar-style="light"] .demo-sidebar .sidebar-group-toggle{color:#64748b}
+
+
+@media print{:root{color-scheme:light!important;--hms-bg:#fff!important;--hms-surface:#fff!important;--hms-elevated:#fff!important;--hms-text:#111!important;--hms-secondary:#333!important;--hms-border:#aaa!important;--hms-primary:#111!important;--hms-shadow:none!important}.appearance-layout{display:none!important}}
+/* Shared interactive colors follow the chosen palette; semantic alerts stay independent. */
+.demo-shell :is(.supply-link,.staff-back,.dept-back,.demo-link,.demo-back,.do-link,.reg-back,.dept-name,.staff-menu button,.supply-table button){color:var(--hms-interactive,var(--hms-primary))}
+.demo-shell :is(.supply-tabs,.staff-tabs,.dept-tabs,.ph-nav,.apt-navigation,.module-tabs) button.active,.demo-shell :is(.supply-tabs,.staff-tabs,.dept-tabs,.ph-nav,.apt-navigation,.module-tabs) button.selected{color:var(--hms-interactive,var(--hms-primary));border-color:var(--hms-interactive,var(--hms-primary))}
+.demo-shell :is(.demo-kicker,.do-eyebrow,.reg-eyebrow){color:var(--hms-interactive,var(--hms-primary))}
+.demo-shell :is(button,input,select,textarea,summary,a):focus-visible{outline-color:var(--hms-interactive,var(--hms-primary))}
+.demo-shell :is(.demo-bars .demo-bar-pair i+ i){background:var(--hms-brand-secondary)}
+.demo-shell .sidebar-item-row>button.active:before{background:var(--hms-brand-secondary)}
+.demo-shell :is(.supply-badge.approved,.supply-badge.active,.staff-badge.active,.dept-badge.active,.demo-badge.completed){color:#15803d;background:#dcfce7}
+.demo-shell :is(.supply-badge.pending,.supply-badge.pending-approval,.staff-badge.on-leave,.demo-badge.waiting){color:#92400e;background:#fef3c7}
+.demo-shell :is(.supply-badge.rejected,.supply-badge.critical,.supply-badge.expired,.staff-badge.rejected){color:#b91c1c;background:#fef2f2}
+.demo-shell :is(.sidebar-submenu button,.sidebar-item-row>button:first-child){color:var(--hms-sidebar-text)}
+.demo-shell .sidebar-item-row>button.active:before{background:var(--hms-brand-secondary)}
+.demo-shell :is(.supply-badge,.staff-badge,.dept-badge,.demo-badge){font-weight:600}
+/* Steel Blue uses the same high-contrast icon tile across workspace modules. */
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.stat-card-icon,.demo-stat-icon,.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.reg-card-icon,.module-stat-icon){background:#243746;color:#fff}
+:root[data-preset='Steel Blue & Ice'] .demo-shell :is(.stat-card-icon,.demo-stat-icon,.supply-stat-icon,.staff-stat-icon,.dept-stat-icon,.reg-card-icon,.module-stat-icon) :is(svg,.bi){color:#fff}
+.demo-shell .dashboard-stat-heading{display:block;margin:0;color:var(--hms-secondary);font-family:var(--hms-heading-font,inherit);font-size:13px;font-weight:600;line-height:1.35;letter-spacing:0}
+/* Compact overview cards and a theme-aware sidebar logo. */
+.demo-shell :is(.do-stats,.da-stats,.demo-stats)>:is(div,article),.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat{padding:10px 12px;min-width:0}
+.demo-shell :is(.do-stats,.da-stats,.demo-stats,.supply-stats,.staff-stats,.dept-stats){gap:10px}
+.demo-shell :is(.stat-card-icon,.supply-stat-icon,.staff-stat-icon,.dept-stat-icon){width:28px;height:28px;margin-bottom:6px;border-radius:7px}
+.demo-shell .demo-stat-top{margin-bottom:6px}
+.demo-shell :is(.demo-stat>strong,.do-stats>div strong,.da-stats>div strong){font-size:22px;margin:4px 0;line-height:1.2}
+.demo-shell :is(.demo-stat-label,.do-stats>div>small,.da-stats>div>span:not(.stat-card-icon)){font-size:12px;line-height:1.3}
+.demo-shell .demo-brand{display:flex;align-items:center;justify-content:flex-start}
+.demo-shell .demo-brand-icon{display:grid;place-items:center;flex:none;background:var(--hms-primary-light);color:var(--hms-primary-hover)}
+.demo-shell .demo-brand-icon svg{color:var(--hms-primary-hover)}
+.demo-shell .demo-sidebar.is-collapsed .demo-brand{justify-content:center}
+/* Summary cards: left-centered icon, centered heading and value. */
+.demo-shell :is(.do-stats,.da-stats,.demo-stats)>:is(div,article),
+.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat{
+  position:relative;
+  min-height:74px;
+  padding:10px 12px 10px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.demo-shell :is(.do-stats,.da-stats)>div>.stat-card-icon,
+.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat>:is(.supply-stat-icon,.staff-stat-icon,.dept-stat-icon){
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  margin:0;
+}
+.demo-shell .demo-stats>.demo-stat>.demo-stat-top{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  margin:0;
+}
+.demo-shell .demo-stats>.demo-stat .demo-stat-more{display:none}
+.demo-shell :is(.demo-stat-label,.dashboard-stat-heading,.do-stats>div>small,.da-stats>div>span:not(.stat-card-icon)){text-align:center}
+/* Show summary values above their labels. */
+.demo-shell :is(.do-stats,.da-stats,.demo-stats)>:is(div,article)>strong,
+.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat>strong{order:1}
+.demo-shell :is(.do-stats,.da-stats,.demo-stats)>:is(div,article)>:is(small,.demo-stat-label,h2,h3),
+.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat>.demo-stat-label{order:2}
+.demo-shell :is(.do-stats,.da-stats,.demo-stats)>:is(div,article)>span:not(.stat-card-icon),
+.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat>small{order:3}
+/* Summary cards contain only their icon, value and heading. */
+.demo-shell :is(.demo-stats,.supply-stats,.staff-stats,.dept-stats)>.demo-stat>small,
+.demo-shell .da-stats>div>small{display:none}
+.demo-shell :is(.stat-card-icon,.supply-stat-icon,.staff-stat-icon,.dept-stat-icon){width:42px;height:42px;border-radius:50%;margin-bottom:0}
+.demo-shell :is(.stat-card-icon,.supply-stat-icon,.staff-stat-icon,.dept-stat-icon) :is(svg,.bi){width:21px;height:21px;font-size:21px;line-height:1}
+.demo-shell :is(.do-stats,.da-stats,.demo-stats)>:is(div,article),
+.demo-shell :is(.supply-stats,.staff-stats,.dept-stats)>.demo-stat{padding-left:64px;min-height:76px}
